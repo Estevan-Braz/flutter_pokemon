@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 
 void main() => runApp(MyApp());
 
@@ -23,8 +25,19 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatelessWidget {
+  Future<void> chamarApi() async {
+    final textao =
+        await http.get(Uri.parse('https://pokeapi.co/api/v2/pokemon/pikachu'));
+    if (textao.statusCode == 200) {
+      final dados = jsonDecode(textao.body);
+      print(dados);
+    } else {
+      print(textao.statusCode);
+    }
+  }
+
   final String title;
-  const MyHomePage({super.key, required this.title});  
+  const MyHomePage({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -34,10 +47,10 @@ class MyHomePage extends StatelessWidget {
         title: Text(title),
       ),
       body: Center(
-        child: Text(
-          'Hello, World!',
-        ),
-      ),
+          child: ElevatedButton(
+        child: Text("Carregar"),
+        onPressed: chamarApi,
+      )),
     );
   }
 }
